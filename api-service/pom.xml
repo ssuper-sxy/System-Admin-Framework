@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <parent>
+        <artifactId>framework-server</artifactId>
+        <groupId>com.shfg.framework</groupId>
+        <version>0.0.1-SNAPSHOT</version>
+    </parent>
+    <modelVersion>4.0.0</modelVersion>
+
+    <artifactId>api-service</artifactId>
+    <packaging>jar</packaging>
+    <name>api-service</name>
+    <description>外部服务模块</description>
+
+    <dependencies>
+        <!-- Common模块 -->
+        <dependency>
+            <groupId>com.shfg.framework</groupId>
+            <artifactId>common</artifactId>
+        </dependency>
+    </dependencies>
+</project>

@@ -1,0 +1,79 @@
+spring:
+  application:
+    name: SHFG-Framework
+  web:
+    resources:
+      add-mappings: false
+  # 暂时注释Redis配置以排查问题
+  # redis:
+  #   host: localhost
+  #   port: 6379
+  #   password:
+  #   database: 0
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://192.168.0.234:3306/shfg_framework?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
+    username: root
+    password: 1234567
+    hikari:
+      minimum-idle: 5
+      maximum-pool-size: 20
+      idle-timeout: 300000
+      connection-timeout: 20000
+      max-lifetime: 600000
+
+# MyBatis-Plus配置
+mybatis-plus:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.shfg.framework.dao.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      # 逻辑删除字段
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+      # ID生成策略：ASSIGN_ID（使用雪花算法）
+      id-type: ASSIGN_ID
+
+# 服务器配置
+server:
+  port: 8080
+
+# Swagger配置
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+# Knife4j配置
+knife4j:
+  enable: true
+  openapi:
+    title: SHFG-Framework API
+    version: 1.0
+    description: SHFG框架接口文档
+
+# Sa-Token配置
+sa-token:
+  # Token名称
+  token-name: Authorization
+  # Token有效期（秒）
+  timeout: 7200
+  # Token临时有效期（-1表示永不过期）
+  activity-timeout: -1
+  # 是否允许同一账号并发登录
+  is-concurrent: true
+  # 是否在多人登录同一账号时，是否共用一个token
+  is-share: true
+  # Token风格
+  token-style: uuid
+  # 是否输出操作日志
+  is-log: false
+  # Token获取配置
+  token-prefix: 
+  is-read-head: true
+  is-read-cookie: false
